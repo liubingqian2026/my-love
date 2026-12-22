@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>给媳妇</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #1a1030 0%, #2d1b4e 50%, #4a1e3d 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    padding: 28px 20px;
+  }
+  .card { max-width: 460px; width: 100%; text-align: center; color: #ffe9f3; }
+
+  pre.heart {
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.35;
+    color: #ff5c8a;
+    text-shadow: 0 0 14px rgba(255, 92, 138, .65);
+    display: inline-block;
+    text-align: left;
+    margin-bottom: 26px;
+    animation: beat 1.6s ease-in-out infinite;
+  }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.05); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.04); }
+    60% { transform: scale(1); }
+  }
+
+  .name { font-size: 21px; letter-spacing: 3px; color: #ffd0e2; margin-bottom: 22px; }
+
+  .line { font-size: 16px; line-height: 2.15; color: #f3e0ec; }
+  .num { color: #ff8fb8; font-weight: 700; font-size: 20px; }
+
+  .divider {
+    width: 62%; height: 1px; margin: 26px auto;
+    background: linear-gradient(to right, transparent, rgba(255,143,184,.75), transparent);
+  }
+
+  .forever {
+    font-size: 25px; font-weight: 700; letter-spacing: 4px; color: #fff;
+    text-shadow: 0 0 20px rgba(255, 92, 138, .95);
+    margin: 24px 0;
+    animation: glow 2.8s ease-in-out infinite;
+  }
+  @keyframes glow {
+    0%, 100% { opacity: .85; }
+    50% { opacity: 1; text-shadow: 0 0 32px rgba(255, 92, 138, 1); }
+  }
+
+  .sign { margin-top: 30px; font-size: 15px; color: #cbb2d6; letter-spacing: 1px; }
+  .date { margin-top: 8px; font-size: 13px; color: #9b87aa; letter-spacing: 1px; }
+
+  /* 进场：逐段浮现 */
+  .fade { opacity: 0; transform: translateY(10px); transition: all .9s ease; }
+  .fade.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+  <div class="card">
+
+<pre class="heart fade" id="h">
+        ♥♥♥♥♥       ♥♥♥♥♥
+      ♥♥♥♥♥♥♥♥♥   ♥♥♥♥♥♥♥♥♥
+     ♥♥♥♥♥♥♥♥♥♥♥ ♥♥♥♥♥♥♥♥♥♥♥
+     ♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥
+      ♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥
+       ♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥
+        ♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥
+         ♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥
+          ♥♥♥♥♥♥♥♥♥♥♥♥♥
+           ♥♥♥♥♥♥♥♥♥♥♥
+            ♥♥♥♥♥♥♥♥♥
+             ♥♥♥♥♥♥♥
+              ♥♥♥♥♥
+               ♥♥♥
+                ♥
+</pre>
+
+    <div class="name fade">亲爱的媳妇：</div>
+
+    <div class="line fade">
+      从 <span class="num">2026 年 7 月 22 日</span> 认识你那天算起，<br>
+      我们一起走过了 <span class="num" id="meet">153</span> 天；<br>
+      从 7 月 24 日牵起你的手，<br>
+      恋爱 <span class="num" id="love">151</span> 天；<br>
+      从 11 月 30 日那天起，你成了我的媳妇，<br>
+      结婚 <span class="num" id="marry">22</span> 天。
+    </div>
+
+    <div class="divider fade"></div>
+
+    <div class="line fade">
+      这些数字每天都在变，<br>
+      我唯一确定的事是——
+    </div>
+
+    <div class="forever fade">我们会永远在一起</div>
+
+    <div class="sign fade">刘丙乾</div>
+    <div class="date fade">2026.12.22</div>
+
+  </div>
+
+<script>
+  // 天数自动计算，打开那天就是最新的
+  function daysSince(s) {
+    const start = new Date(s + "T00:00:00");
+    return Math.floor((new Date() - start) / 86400000);
+  }
+  document.getElementById("meet").textContent  = daysSince("2026-07-22");
+  document.getElementById("love").textContent  = daysSince("2026-07-24");
+  document.getElementById("marry").textContent = daysSince("2026-11-30");
+
+  // 逐段浮现
+  const items = document.querySelectorAll(".fade");
+  items.forEach((el, i) => {
+    setTimeout(() => el.classList.add("show"), 200 + i * 700);
+  });
+</script>
+</body>
+</html>
